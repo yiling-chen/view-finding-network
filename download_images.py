@@ -15,9 +15,13 @@ def fetch_image(url):
         return
 
     print '\tDownloading', filename
-    file, mime = urllib.urlretrieve(url)
-    photo = Image.open(file)
-    photo.save(full_path)
+    try:
+        file, mime = urllib.urlretrieve(url)
+        photo = Image.open(file)
+        photo.save(full_path)
+    except Exception as e:
+        print '\tError downloading {}: {}'.format(filename, e)
+        return
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(
